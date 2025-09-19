@@ -1,0 +1,41 @@
+Movie_Name,Release_Date,Budget_Crores,Tamil_Nadu_Collection_Crores,India_Net_Collection_Crores,Worldwide_Collection_Crores,Box_Office_Verdict,Genre,Lead_Actor,Director,Release_Year,Budget_Category,Overseas_Collection_Crores,ROI_Percentage,Profit_Loss_Crores,Budget_Recovery_Ratio,Tamil_Nadu_Share_Percentage,Overseas_Share_Percentage,Performance_Category,Budget_Risk_Category
+Coolie,2025-08-14,400,148.8,284.02,511.5,Hit,Action/Thriller,Rajinikanth,Lokesh Kanagaraj,2025,High Budget (200+ Cr),227.48,27.88,111.5,1.28,29.09,44.47,Good,Very High Risk
+Good Bad Ugly,2025-01-10,200,110.5,153.75,247.42,Hit,Action/Comedy,Ajith Kumar,Adhik Ravichandran,2025,High Budget (200+ Cr),93.67,23.71,47.42,1.24,44.66,37.86,Good,High Risk
+Thalaivan Thalaivii,2025-07-25,85,45.2,59.29,85.71,Hit,Action/Drama,Udhayanidhi Stalin,Ike,2025,Medium Budget (50-99 Cr),26.42,0.84,0.71,1.01,52.74,30.82,Good,Low Risk
+Dragon,2025-01-30,55,65.3,102.55,154,Super Hit,Action/Fantasy,Natarajan Subramaniam,Ashwath Marimuthu,2025,Medium Budget (50-99 Cr),51.45,180,99,2.8,42.4,33.41,Excellent,Low Risk
+Vidaamuyarchi,2025-01-10,185,58.7,81.58,136.41,Flop,Action/Thriller,Ajith Kumar,Magizh Thirumeni,2025,Medium-High Budget (100-199 Cr),54.83,-26.26,-48.59,0.74,43.03,40.2,Poor,Medium Risk
+Retro,2025-01-17,160,40.8,60.5,97.38,Flop,Crime/Thriller,Suriya,Karthik Subbaraj,2025,Medium-High Budget (100-199 Cr),36.88,-39.14,-62.62,0.61,41.9,37.87,Poor,Medium Risk
+Thug Life,2025-01-08,210,32.1,48.18,98.05,Flop,Drama/Thriller,Kamal Haasan,Mani Ratnam,2025,High Budget (200+ Cr),49.87,-53.31,-111.95,0.47,32.74,50.86,Poor,High Risk
+Tourist Family,2025-03-21,40,48.9,61.59,88.22,Super Hit,Comedy/Drama,Yogi Babu,Ike,2025,Low Budget (<50 Cr),26.63,120.55,48.22,2.21,55.43,30.19,Excellent,Minimal Risk
+Madha Gaja Raja,2025-01-12,25,38.2,48.7,57.46,Super Hit,Comedy/Action,Vishal,Sundar C,2025,Low Budget (<50 Cr),8.76,129.84,32.46,2.3,66.48,15.25,Excellent,Minimal Risk
+Veera Dheera Sooran,2025-01-23,72,31.5,42.71,66.39,Average,Action/Drama,Chiyaan Vikram,Ram,2025,Medium Budget (50-99 Cr),23.68,-7.79,-5.61,0.92,47.45,35.67,Average,Low Risk
+Maareesan,2025-07-25,12,4.2,6.53,7.7,Flop,Drama,Udhayanidhi Stalin,Aadhi Pinisetty,2025,Low Budget (<50 Cr),1.17,-35.83,-4.3,0.64,54.55,15.19,Poor,Minimal Risk
+Bun Butter Jam,2025-07-18,8,1.1,1.44,1.69,Flop,Comedy,Arya,Asif Kuraishi,2025,Low Budget (<50 Cr),0.25,-78.88,-6.31,0.21,65.09,14.79,Poor,Minimal Risk
+Desingu Raja 2,2025-03-07,15,1.8,2.49,2.93,Flop,Comedy/Action,Vimal,Ezhil,2025,Low Budget (<50 Cr),0.44,-80.47,-12.07,0.2,61.43,15.02,Poor,Minimal Risk
+Paranthu Po,2025-05-24,18,5.9,7.29,8.6,Hit,Drama,Dinesh,Raghava Lawrence,2025,Low Budget (<50 Cr),1.31,-52.22,-9.4,0.48,68.6,15.23,Good,Minimal Risk
+3BHK,2025-05-10,22,8.2,12.34,16.3,Plus,Comedy/Drama,Prabhu Deva,Krish,2025,Low Budget (<50 Cr),3.96,-25.91,-5.7,0.74,50.31,24.29,Average,Minimal Risk
+Maargan,2025-04-18,20,9.1,12.36,14.58,Plus,Action/Drama,Silambarasan,Desingh Periyasamy,2025,Low Budget (<50 Cr),2.22,-27.1,-5.42,0.73,62.41,15.23,Average,Minimal Risk
+DNA,2025-04-25,16,6.4,8.06,9.51,Plus,Thriller,Prince,Ajay Gnanamuthu,2025,Low Budget (<50 Cr),1.45,-40.56,-6.49,0.59,67.3,15.25,Average,Minimal Risk
+Padai Thalaivan,2025-06-14,25,5.8,7.41,8.74,Plus,Action,Prabhu Deva,Suseenthiran,2025,Low Budget (<50 Cr),1.33,-65.04,-16.26,0.35,66.36,15.22,Average,Minimal Risk
+Madras Matinee,2025-05-17,10,1.9,2.43,2.86,Flop,Drama,Shane Nigam,Vishnu Edavan,2025,Low Budget (<50 Cr),0.43,-71.4,-7.14,0.29,66.43,15.03,Poor,Minimal Risk
+Ace,2025-02-07,14,6.7,8.97,10.58,Flop,Action/Thriller,Ashwin Kumar,Jai Akash,2025,Low Budget (<50 Cr),1.61,-24.43,-3.42,0.76,63.33,15.22,Poor,Minimal Risk
+Amaran,2024-10-31,130,165,219.94,341.52,Blockbuster,War/Drama,Sivakarthikeyan,Rajkumar Periasamy,2024,Medium-High Budget (100-199 Cr),121.58,162.71,211.52,2.63,48.31,35.6,Excellent,Medium Risk
+The Greatest of All Time (GOAT),2024-09-05,400,195.5,257.24,464.54,Hit,Action/Thriller,Vijay,Venkat Prabhu,2024,High Budget (200+ Cr),207.3,16.14,64.54,1.16,42.08,44.62,Good,Very High Risk
+Vettaiyan,2024-10-10,300,112.3,148.32,259.01,Flop,Action/Thriller,Rajinikanth,T.J. Gnanavel,2024,High Budget (200+ Cr),110.69,-13.66,-40.99,0.86,43.36,42.74,Poor,Very High Risk
+Kanguva,2024-11-14,350,55.2,70.39,107.2,Disaster,Action/Fantasy,Suriya,Siva,2024,High Budget (200+ Cr),36.81,-69.37,-242.8,0.31,51.49,34.34,Poor,Very High Risk
+Maharaja,2024-06-14,30,52.8,71.3,109.13,Super Hit,Crime/Thriller,Vijay Sethupathi,Nithilan Swaminathan,2024,Low Budget (<50 Cr),37.83,263.77,79.13,3.64,48.38,34.67,Excellent,Minimal Risk
+Raayan,2024-07-26,90,72.1,94.85,155.92,Hit,Action/Drama,Dhanush,Dhanush,2024,Medium Budget (50-99 Cr),61.07,73.24,65.92,1.73,46.24,39.17,Good,Low Risk
+Indian 2,2024-07-12,300,62.5,83,150.94,Disaster,Action/Drama,Kamal Haasan,S. Shankar,2024,High Budget (200+ Cr),67.94,-49.69,-149.06,0.5,41.41,45.01,Poor,Very High Risk
+Thangalaan,2024-08-15,140,35.2,46.15,71.45,Disaster,Period/Drama,Chiyaan Vikram,Pa. Ranjith,2024,Medium-High Budget (100-199 Cr),25.3,-48.96,-68.55,0.51,49.27,35.41,Poor,Medium Risk
+Lubber Pandhu,2024-09-20,5,28.5,37.6,44.03,Super Hit,Sports/Drama,Harish Kalyan,Tamizh,2024,Low Budget (<50 Cr),6.43,780.6,39.03,8.81,64.73,14.6,Excellent,Minimal Risk
+Vaazhai,2024-08-23,12,22.1,29.12,39.11,Super Hit,Drama,Ponniyin Selvan,Mari Selvaraj,2024,Low Budget (<50 Cr),9.99,225.92,27.11,3.26,56.51,25.54,Excellent,Minimal Risk
+Demonte Colony 2,2024-08-15,30,26.8,35.3,49.15,Hit,Horror/Thriller,Arulnithi,Ajay Gnanamuthu,2024,Low Budget (<50 Cr),13.85,63.83,19.15,1.64,54.53,28.18,Good,Minimal Risk
+Aranmanai 4,2024-04-26,40,51.2,68,100.24,Hit,Horror/Comedy,Sundar C,Sundar C,2024,Low Budget (<50 Cr),32.24,150.6,60.24,2.51,51.08,32.16,Good,Minimal Risk
+Garudan,2024-05-31,20,33.5,43.5,61.33,Hit,Drama/Comedy,Soori,M. Sasikumar,2024,Low Budget (<50 Cr),17.83,206.65,41.33,3.07,54.62,29.07,Good,Minimal Risk
+Meiyazhagan,2024-09-27,50,26.8,35,53.55,Average,Family/Drama,Karthi,C. Prem Kumar,2024,Medium Budget (50-99 Cr),18.55,7.1,3.55,1.07,50.05,34.64,Average,Low Risk
+Bloody Beggar,2024-10-31,8,6.2,8,9.44,Flop,Comedy/Horror,Kavin,Siddharth Vishwanath,2024,Low Budget (<50 Cr),1.44,18,1.44,1.18,65.68,15.25,Poor,Minimal Risk
+Brother,2024-10-31,10,7.1,9.35,11.03,Flop,Comedy/Drama,Jayam Ravi,M. Rajesh,2024,Low Budget (<50 Cr),1.68,10.3,1.03,1.1,64.37,15.23,Poor,Minimal Risk
+Viduthalai 2,2024-12-20,60,34.2,44.92,63.2,Plus,Crime/Drama,Soori,Vetrimaaran,2024,Medium Budget (50-99 Cr),18.28,5.33,3.2,1.05,54.11,28.92,Average,Low Risk
+Miss You,2024-11-29,15,3.2,4.15,4.89,Flop,Romance/Drama,Siddhu,N. Rajasekar,2024,Low Budget (<50 Cr),0.74,-67.4,-10.11,0.33,65.44,15.13,Poor,Minimal Risk
+Sorgavaasal,2024-11-29,12,4.1,5.5,6.49,Flop,Crime/Drama,RJ Balaji,Sidharth Vishwanath,2024,Low Budget (<50 Cr),0.99,-45.92,-5.51,0.54,63.17,15.25,Poor,Minimal Risk
+Andhagan,2024-08-09,8,4.8,5.55,6.54,Flop,Thriller,Prashanth,Mohan G,2024,Low Budget (<50 Cr),0.99,-18.25,-1.46,0.82,73.39,15.14,Poor,Minimal Risk

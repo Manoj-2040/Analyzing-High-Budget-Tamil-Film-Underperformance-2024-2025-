@@ -1,0 +1,59 @@
+# Installations
+if (!require("tidyverse")) install.packages("tidyverse")
+if (!require("readr")) install.packages("readr")
+if (!require("dplyr")) install.packages("dplyr")
+if (!require("ggplot2")) install.packages("ggplot2")
+if (!require("corrplot")) install.packages("corrplot")
+if (!require("plotly")) install.packages("plotly")
+if (!require("VIM")) install.packages("VIM")
+if (!require("mice")) install.packages("mice")
+
+library(tidyverse)
+library(readr)
+library(dplyr)
+library(ggplot2)
+library(corrplot)
+library(plotly)
+library(VIM)
+library(mice)
+
+# Data Loading
+movies_data <- read_csv("D:/Data Analysis Project 1/Cleaned & Modified Data/tamil_movies_cleaned_for_bigquery - Raw Data (2).csv")
+
+# Display basic information
+cat("Dataset Shape:", nrow(movies_data), "rows x", ncol(movies_data), "columns\n")
+cat("\nColumn Names:\n")
+print(colnames(movies_data))
+
+# Data preprocessing
+cat("\nData Preprocessing...\n")
+
+# Convert date column
+movies_data$Release_Date <- as.Date(movies_data$Release_Date)
+
+# Convert columns to numeric safely
+movies_data <- movies_data %>%
+  mutate(
+    Budget_Crores = as.numeric(Budget_Crores),
+    Worldwide_Collection_Crores = as.numeric(Worldwide_Collection_Crores),
+    Profit_Loss_Crores = as.numeric(Profit_Loss_Crores)
+  )
+
+movies_data <- movies_data %>% mutate( Release_Month = as.numeric(format(Release_Date, "%m")), Release_Quarter = ceiling(Release_Month / 3), Release_Day_of_Year = as.numeric(format(Release_Date, "%j")), Budget_Log = log(Budget_Crores + 1), Collection_Log = log(Worldwide_Collection_Crores + 1), High_Budget_Flag = ifelse(Budget_Crores >= 200, "High Budget", "Not High Budget"), Success_Flag = ifelse(Box_Office_Verdict %in% c("Hit", "Super Hit", "Blockbuster"), "Success", "Failure"), Profit_Margin_Percent = (Profit_Loss_Crores / Budget_Crores) * 100 )
+
+
+# Data quality check
+cat("\nData Quality Check:\n")
+cat("Missing values:\n")
+print(sapply(movies_data, function(x) sum(is.na(x))))
+
+cat("\nData types:\n")
+print(str(movies_data))
+
+# Summary statistics
+cat("\nSummary Statistics:\n")
+print(summary(movies_data[, c("Budget_Crores", "Worldwide_Collection_Crores", "ROI_Percentage")]))
+
+# Save processed data
+write_csv(movies_data, "movies_data_processed_R.csv")
+cat("\nProcessed data saved as: movies_data_processed_R.csv\n")

@@ -1,0 +1,191 @@
+
+# R SCRIPT 3: DATA VISUALIZATION USING GGPLOT2
+# =============================================
+
+library(ggplot2)
+library(plotly)
+library(corrplot)
+library(gridExtra)
+
+# Load processed data
+movies_data <- read_csv("D:/Data Analysis Project 1/Movie_Analysis_Project-1/movies_data_processed_R.csv")
+
+# Create theme for consistent plotting
+custom_theme <- theme_minimal() +
+  theme(
+    plot.title = element_text(size = 14, face = "bold", hjust = 0.5),
+    axis.title = element_text(size = 12),
+    axis.text = element_text(size = 10),
+    legend.title = element_text(size = 12),
+    legend.text = element_text(size = 10)
+  )
+
+# 1. BUDGET VS COLLECTION SCATTER PLOT
+cat("Creating Visualization 1: Budget vs Collection Scatter Plot\n")
+
+p1 <- ggplot(movies_data, aes(x = Budget_Crores, y = Worldwide_Collection_Crores, 
+                              color = Box_Office_Verdict, size = ROI_Percentage)) +
+  geom_point(alpha = 0.7) +
+  geom_smooth(method = "lm", se = TRUE, color = "black", linetype = "dashed") +
+  scale_x_continuous(trans = "log10", labels = scales::comma) +
+  scale_y_continuous(trans = "log10", labels = scales::comma) +
+  labs(
+    title = "Budget vs Worldwide Collection (Log Scale)",
+    subtitle = "Size represents ROI, Color represents Box Office Verdict",
+    x = "Budget (Crores ₹)",
+    y = "Worldwide Collection (Crores ₹)",
+    color = "Box Office Verdict",
+    size = "ROI %"
+  ) +
+  custom_theme
+
+ggsave("R_budget_vs_collection_scatter.png", p1, width = 12, height = 8, dpi = 300)
+
+# 2. ROI DISTRIBUTION BY BUDGET CATEGORY
+cat("Creating Visualization 2: ROI Distribution by Budget Category\n")
+
+p2 <- ggplot(movies_data, aes(x = Budget_Category, y = ROI_Percentage, fill = Budget_Category)) +
+  geom_boxplot(alpha = 0.7, outlier.colour = "red", outlier.size = 2) +
+  geom_jitter(width = 0.2, alpha = 0.5) +
+  geom_hline(yintercept = 0, linetype = "dashed", color = "red", size = 1) +
+  labs(
+    title = "ROI Distribution by Budget Category",
+    subtitle = "Red line indicates break-even point (0% ROI)",
+    x = "Budget Category",
+    y = "Return on Investment (%)"
+  ) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  custom_theme +
+  guides(fill = FALSE)
+
+ggsave("R_roi_distribution_boxplot.png", p2, width = 12, height = 8, dpi = 300)
+
+# 3. SUCCESS RATE BY BUDGET CATEGORY
+cat("Creating Visualization 3: Success Rate by Budget Category\n")
+
+success_rate_data <- movies_data %>%
+  group_by(Budget_Category) %>%
+  summarise(
+    Success_Rate = (sum(Success_Flag == "Success") / n()) * 100,
+    Total_Films = n()
+  )
+
+p3 <- ggplot(success_rate_data, aes(x = reorder(Budget_Category, Success_Rate), 
+                                    y = Success_Rate, fill = Budget_Category)) +
+  geom_col(alpha = 0.8) +
+  geom_text(aes(label = paste0(round(Success_Rate, 1), "%\n(", Total_Films, " films)")), 
+            vjust = -0.5, size = 3.5) +
+  labs(
+    title = "Success Rate by Budget Category",
+    subtitle = "Percentage of films classified as Hit/Super Hit/Blockbuster",
+    x = "Budget Category",
+    y = "Success Rate (%)"
+  ) +
+  theme(axis.text.x = element_text(angle = 45, hjust = 1)) +
+  custom_theme +
+  guides(fill = FALSE)
+
+ggsave("R_success_rate_by_budget.png", p3, width = 12, height = 8, dpi = 300)
+
+# 4. CORRELATION HEATMAP
+cat("Creating Visualization 4: Correlation Heatmap\n")
+
+# Select numeric variables
+numeric_vars <- movies_data %>%
+  select(Budget_Crores, Worldwide_Collection_Crores, Tamil_Nadu_Collection_Crores,
+         Overseas_Collection_Crores, ROI_Percentage, Tamil_Nadu_Share_Percentage,
+         Overseas_Share_Percentage) %>%
+  rename(
+    Budget = Budget_Crores,
+    Worldwide = Worldwide_Collection_Crores,
+    Tamil_Nadu = Tamil_Nadu_Collection_Crores,
+    Overseas = Overseas_Collection_Crores,
+    ROI = ROI_Percentage,
+    TN_Share = Tamil_Nadu_Share_Percentage,
+    OS_Share = Overseas_Share_Percentage
+  )
+
+# Convert all columns to numeric (character-to-numeric-safe)
+numeric_vars <- numeric_vars %>%
+  mutate(across(everything(), ~as.numeric(as.character(.))))
+
+# Now create correlation matrix
+correlation_matrix <- cor(numeric_vars, use = "pairwise.complete.obs")
+
+# (After making numeric_vars)
+good_cols <- sapply(numeric_vars, function(x) sum(!is.na(x)) > 1 && length(unique(na.omit(x))) > 1)
+numeric_vars_clean <- numeric_vars[, good_cols]
+correlation_matrix <- cor(numeric_vars_clean, use = "complete.obs")
+correlation_matrix <- correlation_matrix[apply(!is.na(correlation_matrix), 1, all),
+                                         apply(!is.na(correlation_matrix), 2, all)]
+
+png("R_correlation_heatmap.png", width = 10*300, height = 8*300, res = 300)
+corrplot(correlation_matrix, method = "color", type = "upper",
+         order = "hclust", # Or use "original" if error persists
+         tl.cex = 0.8, tl.col = "black",
+         addCoef.col = "black", number.cex = 0.7,
+         title = "Correlation Matrix: Tamil Cinema Financial Metrics",
+         mar = c(0,0,2,0))
+dev.off()
+
+# 5. MONTHLY RELEASE PATTERN
+cat("Creating Visualization 5: Monthly Release Pattern\n")
+
+monthly_data <- movies_data %>%
+  group_by(Release_Month) %>%
+  summarise(
+    Movies_Released = n(),
+    Avg_ROI = mean(ROI_Percentage, na.rm = TRUE),
+    Success_Rate = (sum(Success_Flag == "Success") / n()) * 100
+  ) %>%
+  mutate(
+    Month_Name = month.abb[Release_Month]
+  )
+
+p5 <- ggplot(monthly_data, aes(x = factor(Release_Month))) +
+  geom_col(aes(y = Movies_Released), fill = "steelblue", alpha = 0.7) +
+  geom_line(aes(y = Success_Rate/2, group = 1), color = "red", size = 1.5) +
+  geom_point(aes(y = Success_Rate/2), color = "red", size = 3) +
+  scale_y_continuous(
+    name = "Number of Movies Released",
+    sec.axis = sec_axis(~.*2, name = "Success Rate (%)")
+  ) +
+  scale_x_discrete(labels = month.abb) +
+  labs(
+    title = "Monthly Release Pattern and Success Rate",
+    subtitle = "Bars: Movies Released, Red Line: Success Rate",
+    x = "Release Month"
+  ) +
+  custom_theme
+
+ggsave("R_monthly_release_pattern.png", p5, width = 12, height = 8, dpi = 300)
+
+# 6. HIGH BUDGET FAILURES ANALYSIS
+cat("Creating Visualization 6: High Budget Failures Analysis\n")
+
+high_budget_failures <- movies_data %>%
+  filter(Budget_Crores >= 200 & Success_Flag == "Failure") %>%
+  mutate(Loss_Amount = Budget_Crores - Worldwide_Collection_Crores)
+
+p6 <- ggplot(high_budget_failures, aes(x = reorder(Movie_Name, Loss_Amount), y = Loss_Amount)) +
+  geom_col(fill = "darkred", alpha = 0.8) +
+  geom_text(aes(label = paste0("₹", round(Loss_Amount, 0), "Cr")), 
+            hjust = -0.1, size = 3) +
+  coord_flip() +
+  labs(
+    title = "High Budget Film Failures: Financial Losses",
+    subtitle = "Films with budget ≥ ₹200 Crores that failed at box office",
+    x = "Movie Name",
+    y = "Loss Amount (Crores ₹)"
+  ) +
+  custom_theme
+
+ggsave("R_high_budget_failures.png", p6, width = 12, height = 8, dpi = 300)
+
+cat("\nAll visualizations created successfully!\nFiles saved:\n")
+cat("1. R_budget_vs_collection_scatter.png\n")
+cat("2. R_roi_distribution_boxplot.png\n")
+cat("3. R_success_rate_by_budget.png\n")
+cat("4. R_correlation_heatmap.png\n")
+cat("5. R_monthly_release_pattern.png\n")
+cat("6. R_high_budget_failures.png\n")

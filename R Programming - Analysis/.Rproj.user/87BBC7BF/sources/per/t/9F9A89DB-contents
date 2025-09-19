@@ -1,0 +1,31 @@
+# Loading Data
+movies_data <- read_csv("D:/Data Analysis Project 1/Movie_Analysis_Project-1/movies_data_processed_R.csv")
+
+# Check structure and summary
+cat("Data structure:\n")
+print(str(movies_data))
+
+cat("Summary statistics:\n")
+print(summary(movies_data %>% select(Budget_Crores, Worldwide_Collection_Crores, ROI_Percentage)))
+
+high_budget_roi <- movies_data$ROI_Percentage[movies_data$Budget_Crores >= 200] %>% na.omit()
+low_budget_roi <- movies_data$ROI_Percentage[movies_data$Budget_Crores < 200] %>% na.omit()
+cat("\nNumber of High Budget ROI values:", length(high_budget_roi), "\n")
+cat("Number of Low Budget ROI values:", length(low_budget_roi), "\n")
+
+movies_data <- movies_data %>%
+  mutate(Success_Flag = if_else(Box_Office_Verdict %in% c("Hit", "Super Hit", "Blockbuster"), "Success", "Failure"))
+
+movies_data <- movies_data %>%
+  mutate(High_Budget_Flag = if_else(Budget_Crores >= 200, "High Budget", "Low Budget"))
+
+# Create contingency table
+contingency_table <- table(movies_data$High_Budget_Flag, movies_data$Success_Flag)
+print("\nContingency Table (Budget Category vs Success):")
+print(contingency_table)
+
+numeric_vars <- movies_data %>%
+  select(Budget_Crores, Worldwide_Collection_Crores, Tamil_Nadu_Collection_Crores, 
+         Overseas_Collection_Crores, ROI_Percentage, Tamil_Nadu_Share_Percentage,
+         Overseas_Share_Percentage, Release_Month, Release_Quarter) %>%
+  mutate(across(everything(), ~as.numeric(as.character(.))))
