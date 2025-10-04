@@ -4,6 +4,8 @@
 
 This project examines the performance and strategic risks of high-budget Tamil films released between 2024 and 2025. Using advanced analytics (**SQL, R, Tableau**), the study reveals key insights into budget allocation, box office success, and financial impact for industry stakeholders.
 
+
+Tableau Public Link: https://public.tableau.com/views/Book1_17576095394330/BudgetvsCollection?:language=en-US&:sid=&:redirect=auth&:display_count=n&:origin=viz_share_link 
 ---
 
 ## 📈 Key Business Questions
